@@ -50,34 +50,31 @@
     $("sections").appendChild(a);
   });
 
-  // Сетка: картинки проектов идут вперемешку (по одной от каждого по кругу),
-  // ширина карточек чередуется — получается «рваная» сетка
-  const sizes = ["l", "s", "m", "s", "m", "l", "s", "s", "m"];
-  const queue = [];
-  const maxLen = Math.max(0, ...P.map((p) => (p.images || []).length));
-  for (let k = 0; k < maxLen; k++) P.forEach((p, pi) => p.images && p.images[k] && queue.push({ pi, k }));
-
+  // Сетка: одна карточка на проект (обложка = первая картинка).
+  // Все карточки одной высоты, ширина зависит от пропорций картинки.
   const grid = $("work");
-  queue.forEach(({ pi, k }, n) => {
-    const p = P[pi];
+  P.forEach((p, pi) => {
+    const cover = (p.images || [])[0];
+    const ratio = cover && cover.w && cover.h ? Math.min(Math.max(cover.w / cover.h, 0.8), 1.25) : 1;
     const card = document.createElement("article");
-    card.className = "card " + sizes[n % sizes.length];
+    card.className = "card";
+    card.style.setProperty("--r", ratio.toFixed(3));
     card.tabIndex = 0;
-    card.appendChild(picture(p.images[k], p.title, n));
+    card.appendChild(picture(cover, p.title, pi, true));
     const cap = document.createElement("div");
     cap.className = "cap";
     const h = document.createElement("h3");
     h.textContent = (p.tag ? "[" + p.tag + "] " : "") + p.title;
     const m = document.createElement("p");
-    m.textContent = (p.meta || "") + (p.images.length > 1 ? " · " + (k + 1) + "/" + p.images.length : "");
+    m.textContent = (p.meta || "") + (p.images.length > 1 ? " · " + p.images.length + " images" : "");
     cap.append(h, m);
     card.appendChild(cap);
-    card.addEventListener("click", () => open(pi, k));
-    card.addEventListener("keydown", (e) => { if (e.key === "Enter") open(pi, k); });
+    card.addEventListener("click", () => open(pi, 0));
+    card.addEventListener("keydown", (e) => { if (e.key === "Enter") open(pi, 0); });
     grid.appendChild(card);
   });
 
-  // Блок «More»: метки с количеством + лента обложек
+  // Блок «More»: метки с количеством работ
   const tags = {};
   P.forEach((p) => p.tag && (tags[p.tag] = (tags[p.tag] || 0) + 1));
   Object.entries(tags).slice(0, 6).forEach(([t, n]) => {
@@ -87,11 +84,6 @@
     c.textContent = "[" + n + "]";
     li.append(c, document.createTextNode(t));
     $("featuredList").appendChild(li);
-  });
-  P.slice(0, 6).forEach((p, i) => {
-    const box = picture(p.images[0], p.title, i, true);
-    box.addEventListener("click", () => open(i, 0));
-    $("strip").appendChild(box);
   });
 
   // Окно проекта: все картинки + описание

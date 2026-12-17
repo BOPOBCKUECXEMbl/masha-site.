@@ -90,10 +90,13 @@ main, .foot { margin-right: var(--wordmark-w); }
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 56px 6px;
+  gap: 40px 12px;
   padding: 0 var(--pad) 60px;
 }
-.card { cursor: pointer; }
+/* Все карточки одной высоты (--row), ширина = высота × пропорции картинки (--r) */
+.grid { --row: clamp(180px, 19vw, 380px); }
+.card { cursor: pointer; width: calc(var(--row) * var(--r, 1)); flex: none; }
+.card .img { height: var(--row); }
 .card .img {
   background: #f3f3f1;
   overflow: hidden;
@@ -102,9 +105,6 @@ main, .foot { margin-right: var(--wordmark-w); }
 .card .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, opacity .5s ease; opacity: 0; }
 .img.loaded img { opacity: 1; }
 .card:hover .img img { transform: scale(1.03); }
-.card.s { width: clamp(150px, 17vw, 250px); }
-.card.m { width: clamp(180px, 22vw, 330px); }
-.card.l { width: clamp(240px, 30vw, 460px); }
 .card .cap { padding-top: 6px; font-size: 11px; }
 .card .cap h3 { font-weight: 400; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card .cap p { color: var(--muted); font-style: italic; }
@@ -126,13 +126,9 @@ main, .foot { margin-right: var(--wordmark-w); }
 .more { font-family: var(--sans); font-size: 12px; text-transform: uppercase; border-bottom: 1px solid; }
 .more:hover { text-decoration: none; opacity: .6; }
 
-.featured { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 0 var(--pad) 80px; }
+.featured { padding: 0 var(--pad) 80px; }
 .label { display: block; font-family: var(--sans); font-size: 11px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .featured ul { list-style: none; font-size: 15px; line-height: 1.6; }
-.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-.strip .img { aspect-ratio: 1; background: #f3f3f1; overflow: hidden; position: relative; cursor: pointer; }
-.strip img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
-.strip .placeholder { font-size: 13px; }
 
 /* ---------- Подвал ---------- */
 .foot {
@@ -174,10 +170,9 @@ main, .foot { margin-right: var(--wordmark-w); }
   .wordmark span { writing-mode: horizontal-tb; transform: none; font-size: 15vw !important; }
   .top { flex-direction: column; gap: 10px; }
   .sections { padding-top: 30px; }
-  .card.s, .card.m { width: calc(50% - 3px); }
-  .card.l { width: 100%; }
-  .featured { grid-template-columns: 1fr; }
-  .strip { grid-template-columns: repeat(3, 1fr); }
+  .grid { gap: 28px 8px; }
+  .card .img { height: auto; aspect-ratio: 4 / 5; }
+  .card { width: calc(50% - 4px); }
   .foot { grid-template-columns: 1fr 1fr; }
   .foot .wide { grid-column: 1 / -1; }
   .viewer figure { grid-template-columns: 1fr; }
