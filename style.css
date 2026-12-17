@@ -1,0 +1,185 @@
+/* ---------- Базовые настройки: меняйте цвета и шрифты здесь ---------- */
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #6b6b6b;
+  --banner: #f1efe8;
+  --accent: #d9bfe0;            /* цвет окна просмотра и плашек */
+  /* Test Journal: если шрифт установлен на компьютере или лежит в fonts/, он подхватится сам.
+     Иначе — запасные Instrument Serif и Libre Caslon. */
+  --serif: "Test Journal", "Journal", "Libre Caslon Text", Georgia, serif;
+  --display: "Test Journal", "Journal", "Instrument Serif", "Didot", serif;
+  --sans: "Inter", Helvetica, Arial, sans-serif;
+  --wordmark-w: 150px;          /* ширина колонки с вертикальным именем */
+  --pad: 14px;
+}
+
+/* Свои файлы шрифта: положите их в fonts/ под такими именами */
+@font-face { font-family: "Test Journal"; src: local("Test Journal"), local("TestJournal-Regular"), url("fonts/TestJournal-Regular.woff2") format("woff2"), url("fonts/TestJournal-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Test Journal"; font-style: italic; src: local("Test Journal Italic"), local("TestJournal-Italic"), url("fonts/TestJournal-Italic.woff2") format("woff2"), url("fonts/TestJournal-Italic.otf") format("opentype"); font-weight: 400; font-display: swap; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+
+/* ---------- Верхняя плашка и меню ---------- */
+.banner {
+  background: var(--banner);
+  font-family: var(--sans);
+  font-size: 13px;
+  text-align: center;
+  padding: 7px var(--pad);
+}
+.top {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  padding: 16px var(--pad) 0;
+  margin-right: var(--wordmark-w);
+}
+.util { display: flex; gap: 26px; font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .02em; }
+.intro { max-width: 420px; color: var(--muted); font-size: 12px; }
+
+main, .foot { margin-right: var(--wordmark-w); }
+
+/* ---------- Вертикальное имя справа ---------- */
+.wordmark {
+  position: fixed;
+  top: 40px; right: 0; bottom: 0;
+  width: var(--wordmark-w);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 5;
+}
+.wordmark:hover { text-decoration: none; }
+.wordmark span {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .8;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: -.01em;
+}
+
+/* ---------- Ссылки-разделы ---------- */
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding: 90px var(--pad) 14px;
+  font-size: 15px;
+}
+.count { font-family: var(--sans); font-size: 10px; color: var(--muted); margin-right: 3px; vertical-align: 3px; }
+
+/* ---------- Сетка работ ---------- */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px 6px;
+  padding: 0 var(--pad) 60px;
+}
+.card { cursor: pointer; }
+.card .img {
+  background: #f3f3f1;
+  overflow: hidden;
+  position: relative;
+}
+.card .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, opacity .5s ease; opacity: 0; }
+.img.loaded img { opacity: 1; }
+.card:hover .img img { transform: scale(1.03); }
+.card.s { width: clamp(150px, 17vw, 250px); }
+.card.m { width: clamp(180px, 22vw, 330px); }
+.card.l { width: clamp(240px, 30vw, 460px); }
+.card .cap { padding-top: 6px; font-size: 11px; }
+.card .cap h3 { font-weight: 400; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .cap p { color: var(--muted); font-style: italic; }
+
+/* Заглушка, пока картинки нет */
+.placeholder {
+  position: absolute; inset: 0;
+  display: flex; align-items: flex-end;
+  padding: 10px;
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1;
+  color: rgba(0,0,0,.55);
+}
+
+/* ---------- Текстовый блок ---------- */
+.statement { padding: 40px var(--pad) 70px; max-width: 760px; }
+.statement h2 { font-weight: 400; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.2; margin-bottom: 16px; }
+.more { font-family: var(--sans); font-size: 12px; text-transform: uppercase; border-bottom: 1px solid; }
+.more:hover { text-decoration: none; opacity: .6; }
+
+.featured { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 0 var(--pad) 80px; }
+.label { display: block; font-family: var(--sans); font-size: 11px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.featured ul { list-style: none; font-size: 15px; line-height: 1.6; }
+.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.strip .img { aspect-ratio: 1; background: #f3f3f1; overflow: hidden; position: relative; cursor: pointer; }
+.strip img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+.strip .placeholder { font-size: 13px; }
+
+/* ---------- Подвал ---------- */
+.foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 20px;
+  border-top: 1px solid #e6e6e6;
+  padding: 26px var(--pad) 18px;
+}
+.foot .col a { display: block; font-size: 13px; line-height: 1.7; }
+.say { font-size: 15px; margin-bottom: 8px; }
+.mail { font-family: var(--sans); font-size: 12px; text-transform: uppercase; }
+.copy { grid-column: 1 / -1; font-family: var(--sans); font-size: 11px; color: var(--muted); padding-top: 30px; }
+
+/* ---------- Окно просмотра ---------- */
+.viewer {
+  border: 0;
+  padding: 0;
+  max-width: none; max-height: none;
+  width: min(1200px, 94vw);
+  margin: auto;
+  background: var(--accent);
+  color: var(--ink);
+}
+.viewer::backdrop { background: rgba(255,255,255,.75); }
+.viewer figure { display: grid; grid-template-columns: 1.4fr 1fr; }
+.viewer-img { background: #111; height: 82vh; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.viewer-img .img { position: relative; flex: none; }
+.viewer-img img { width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .4s; }
+.viewer figcaption { padding: 50px 22px 22px; }
+.viewer h3 { font-weight: 400; font-size: 24px; margin-bottom: 6px; }
+.viewer .meta { font-style: italic; color: rgba(0,0,0,.6); margin-bottom: 16px; }
+.close { position: absolute; top: 14px; right: 16px; background: none; border: 0; cursor: pointer; font-family: var(--sans); font-size: 12px; text-transform: uppercase; }
+
+/* ---------- Телефон ---------- */
+@media (max-width: 760px) {
+  :root { --wordmark-w: 0px; }
+  .wordmark { position: static; width: 100%; height: auto; padding: 18px var(--pad) 0; justify-content: flex-start; }
+  .wordmark span { writing-mode: horizontal-tb; transform: none; font-size: 15vw !important; }
+  .top { flex-direction: column; gap: 10px; }
+  .sections { padding-top: 30px; }
+  .card.s, .card.m { width: calc(50% - 3px); }
+  .card.l { width: 100%; }
+  .featured { grid-template-columns: 1fr; }
+  .strip { grid-template-columns: repeat(3, 1fr); }
+  .foot { grid-template-columns: 1fr 1fr; }
+  .foot .wide { grid-column: 1 / -1; }
+  .viewer figure { grid-template-columns: 1fr; }
+  .viewer-img { height: 60vh; }
+}
