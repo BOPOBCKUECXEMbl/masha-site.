@@ -93,18 +93,18 @@ main, .foot { margin-right: var(--wordmark-w); }
   gap: 40px 12px;
   padding: 0 var(--pad) 60px;
 }
-/* Все карточки одной высоты (--row), ширина = высота × пропорции картинки (--r) */
-.grid { --row: clamp(180px, 19vw, 380px); }
-.card { cursor: pointer; width: calc(var(--row) * var(--r, 1)); flex: none; }
-.card .img { height: var(--row); }
+/* Все карточки одного размера: 3 в ряд, пропорция 3:2 */
+.card { cursor: pointer; width: calc((100% - 2 * 12px) / 3); flex: none; }
+.card .img { aspect-ratio: 3 / 2; }
 .card .img {
   background: #f3f3f1;
   overflow: hidden;
   position: relative;
 }
-.card .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, opacity .5s ease; opacity: 0; }
-.img.loaded img { opacity: 1; }
-.card:hover .img img { transform: scale(1.03); }
+.card .img img, .card .img video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, opacity .5s ease; opacity: 0; }
+.img.loaded img, .img.loaded video { opacity: 1; }
+.viewer-img video { display: block; width: 100%; height: auto; }
+.card:hover .img img, .card:hover .img video { transform: scale(1.03); }
 .card .cap { padding-top: 6px; font-size: 11px; }
 .card .cap h3 { font-weight: 400; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card .cap p { color: var(--muted); font-style: italic; }
@@ -164,6 +164,10 @@ main, .foot { margin-right: var(--wordmark-w); }
 .close { position: absolute; top: 14px; right: 16px; background: none; border: 0; cursor: pointer; font-family: var(--sans); font-size: 12px; text-transform: uppercase; }
 
 /* ---------- Телефон ---------- */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .card { width: calc((100% - 12px) / 2); }
+}
+
 @media (max-width: 760px) {
   :root { --wordmark-w: 0px; }
   .wordmark { position: static; width: 100%; height: auto; padding: 18px var(--pad) 0; justify-content: flex-start; }
@@ -171,8 +175,7 @@ main, .foot { margin-right: var(--wordmark-w); }
   .top { flex-direction: column; gap: 10px; }
   .sections { padding-top: 30px; }
   .grid { gap: 28px 8px; }
-  .card .img { height: auto; aspect-ratio: 4 / 5; }
-  .card { width: calc(50% - 4px); }
+  .card { width: 100%; }
   .foot { grid-template-columns: 1fr 1fr; }
   .foot .wide { grid-column: 1 / -1; }
   .viewer figure { grid-template-columns: 1fr; }

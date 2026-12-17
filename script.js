@@ -15,7 +15,17 @@
     ph.className = "placeholder";
     ph.textContent = title;
     box.appendChild(ph);
-    if (img && img.src) {
+    if (img && img.video) {
+      const v = document.createElement("video");
+      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.preload = "metadata";
+      if (img.poster) v.poster = img.poster;
+      v.addEventListener("loadeddata", () => { ph.remove(); box.classList.add("loaded"); });
+      v.src = img.video;
+      box.appendChild(v);
+      v.play && v.play().catch(() => {});
+    } else if (img && img.src) {
       const el = new Image();
       el.alt = title;
       el.loading = "lazy";
@@ -29,12 +39,10 @@
   }
 
   // Тексты
-  $("banner").textContent = S.banner || "";
   $("intro").textContent = S.intro || "";
   $("wordmark").textContent = S.name || "";
   $("statement").textContent = S.intro || "";
-  $("copy").textContent = "© " + new Date().getFullYear() + " " + (S.name || "") + " · " + (S.updated || "");
-  ["contactLink", "moreLink", "footContact"].forEach((id) => ($(id).href = S.contact || "#"));
+  ["contactLink", "moreLink"].forEach((id) => $(id) && ($(id).href = S.contact || "#"));
 
   // Разделы, у первого — число работ
   (S.sections || []).forEach((s, i) => {
@@ -55,10 +63,8 @@
   const grid = $("work");
   P.forEach((p, pi) => {
     const cover = (p.images || [])[0];
-    const ratio = cover && cover.w && cover.h ? Math.min(Math.max(cover.w / cover.h, 0.8), 1.25) : 1;
     const card = document.createElement("article");
     card.className = "card";
-    card.style.setProperty("--r", ratio.toFixed(3));
     card.tabIndex = 0;
     card.appendChild(picture(cover, p.title, pi, true));
     const cap = document.createElement("div");
@@ -66,7 +72,7 @@
     const h = document.createElement("h3");
     h.textContent = (p.tag ? "[" + p.tag + "] " : "") + p.title;
     const m = document.createElement("p");
-    m.textContent = (p.meta || "") + (p.images.length > 1 ? " · " + p.images.length + " images" : "");
+    m.textContent = (p.meta || "") + (p.images.length > 1 ? " · " + p.images.length + " files" : "");
     cap.append(h, m);
     card.appendChild(cap);
     card.addEventListener("click", () => open(pi, 0));

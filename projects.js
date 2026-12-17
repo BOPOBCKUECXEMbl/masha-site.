@@ -1,23 +1,63 @@
 // Все работы. Меняйте тексты здесь — вёрстку трогать не нужно.
-// images: картинки проекта (первая — обложка). В сетке каждая картинка — отдельная карточка,
-// по клику открывается весь проект.
+// images: картинки и видео проекта, по порядку. Первая — обложка карточки.
+// Картинка: { "src": "media/x.jpg", "w": ширина, "h": высота }
+// Видео:    { "video": "media/x.mp4", "poster": "media/x.jpg", "w": ..., "h": ... }
 
 window.PROJECTS = [
   {
     "title": "LUME",
     "tag": "Branding",
     "meta": "Japanese brand",
-    "text": "LUMÉ is a Japanese brand that combines minimalism, refined elegance and deep conceptuality.",
+    "text": "A Japanese brand that combines minimalism, refined elegance, and deep conceptuality.",
     "images": [
       {
-        "src": "images/lume-1.jpg",
+        "src": "media/lume-1.jpg",
         "w": 1800,
         "h": 1138
       },
       {
-        "src": "images/lume-2.jpg",
+        "src": "media/lume-2.jpg",
         "w": 1800,
         "h": 1138
+      },
+      {
+        "video": "media/lume-video3.mp4",
+        "poster": "media/lume-video3.jpg",
+        "w": 1280,
+        "h": 720
+      }
+    ]
+  },
+  {
+    "title": "SHU",
+    "tag": "Social",
+    "meta": "with Adept.works",
+    "text": "SHU is a brand of concise functional clothing and household items. (social media posts and stories, gift card)",
+    "images": [
+      {
+        "src": "media/shu-1.jpg",
+        "w": 1800,
+        "h": 1135
+      },
+      {
+        "src": "media/shu-2.jpg",
+        "w": 1800,
+        "h": 1135
+      },
+      {
+        "src": "media/shu-3.jpg",
+        "w": 1800,
+        "h": 1135
+      },
+      {
+        "src": "media/shu-4.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/shu-5.jpg",
+        "w": 1800,
+        "h": 1135
       }
     ]
   },
@@ -25,27 +65,91 @@ window.PROJECTS = [
     "title": "VOL. Calendar",
     "tag": "Print",
     "meta": "Calendar",
-    "text": "VOL. is a brand that focuses on the authenticity and individuality of each object’s “body” — and on the uniqueness of the tactile experience we gain from interacting with the pieces in its collection. An imitation of handcraft — the play of irregularities, textures, and curves — intertwines with modern 3D modeling technologies.  2025",
+    "text": "VOL. is a brand that focuses on the authenticity and individuality of each object’s uniqueness, tactile experience.",
     "images": [
       {
-        "src": "images/vol-calendar-1.jpg",
+        "src": "media/vol-calendar-1.jpg",
         "w": 1800,
         "h": 1013
       },
       {
-        "src": "images/vol-calendar-2.jpg",
+        "src": "media/vol-calendar-2.jpg",
         "w": 1800,
         "h": 1200
       },
       {
-        "src": "images/vol-calendar-3.jpg",
+        "src": "media/vol-calendar-3.jpg",
         "w": 1800,
         "h": 1013
       },
       {
-        "src": "images/vol-calendar-4.jpg",
+        "src": "media/vol-calendar-4.jpg",
         "w": 1800,
         "h": 1013
+      },
+      {
+        "video": "media/vol-calendar-video5.mp4",
+        "poster": "media/vol-calendar-video5.jpg",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "src": "media/vol-calendar-6.jpg",
+        "w": 1800,
+        "h": 1005
+      },
+      {
+        "src": "media/vol-calendar-7.jpg",
+        "w": 1800,
+        "h": 1005
+      },
+      {
+        "src": "media/vol-calendar-8.jpg",
+        "w": 1800,
+        "h": 1195
+      }
+    ]
+  },
+  {
+    "title": "Chain Font",
+    "tag": "Type",
+    "meta": "Modular typeface",
+    "text": "Chain is a font inspired by a bicycle chain. It is made up of modules in an industrial style. Letters are formed from circular elements resembling a chain",
+    "images": [
+      {
+        "src": "media/chain-font-1.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/chain-font-2.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/chain-font-3.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/chain-font-4.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/chain-font-5.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/chain-font-6.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/chain-font-7.jpg",
+        "w": 1728,
+        "h": 1080
       }
     ]
   },
@@ -53,36 +157,346 @@ window.PROJECTS = [
     "title": "Font Engine11",
     "tag": "Type",
     "meta": "Display typeface",
-    "text": "Engine11 is a display typeface inspired by bicycle parts. Form exudes geometricity and engineering precision. The letterforms feature distinctive bevels and angles reminiscent of metalworking, pipe cuts. 2025",
+    "text": "Engine11 is a display typeface inspired by bicycle parts. The letterforms feature distinctive bevels and angles reminiscent of metalworking",
     "images": [
       {
-        "src": "images/font-engine11-1.jpg",
+        "src": "media/font-engine11-1.jpg",
         "w": 1800,
         "h": 1138
       },
       {
-        "src": "images/font-engine11-2.jpg",
+        "src": "media/font-engine11-2.jpg",
         "w": 1800,
         "h": 1138
       },
       {
-        "src": "images/font-engine11-3.jpg",
+        "src": "media/font-engine11-3.jpg",
         "w": 1800,
         "h": 1138
       },
       {
-        "src": "images/font-engine11-4.jpg",
-        "w": 1800,
-        "h": 1138
+        "video": "media/font-engine11-video4.mp4",
+        "poster": "media/font-engine11-video4.jpg",
+        "w": 1280,
+        "h": 720
       }
     ]
   },
   {
-    "title": "Bad Hand Font",
-    "tag": "Type",
-    "meta": "In process",
-    "text": "Bad Hand is an accidental font inspired by wrongness as a game.",
+    "title": "La Strada",
+    "tag": "Identity",
+    "meta": "Cycling festival",
+    "text": "La Strada is a festival dedicated to cycling culture. The event brings together cycling enthusiasts and professionals, offering a variety of event activities",
     "images": [
+      {
+        "src": "media/la-strada-1.jpg",
+        "w": 1800,
+        "h": 1138
+      },
+      {
+        "src": "media/la-strada-2.jpg",
+        "w": 1800,
+        "h": 1138
+      },
+      {
+        "src": "media/la-strada-3.jpg",
+        "w": 1800,
+        "h": 1138
+      },
+      {
+        "video": "media/la-strada-video4.mp4",
+        "poster": "media/la-strada-video4.jpg",
+        "w": 1280,
+        "h": 720
+      }
+    ]
+  },
+  {
+    "title": "Coffee Package",
+    "tag": "Packaging",
+    "meta": "Tekstura coffee shop",
+    "text": "Tekstura is a coffee shop. The sticker designed for its packaging features linocut-style illustrations that depict life inside the shop",
+    "images": [
+      {
+        "src": "media/coffee-package-1.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/coffee-package-2.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/coffee-package-3.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/coffee-package-4.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/coffee-package-5.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "video": "media/coffee-package-video6.mp4",
+        "poster": "media/coffee-package-video6.jpg",
+        "w": 1280,
+        "h": 854
+      }
+    ]
+  },
+  {
+    "title": "Custom Lemonade",
+    "tag": "Packaging",
+    "meta": "Hedonism Cycling",
+    "text": "Hedonism Cycling is a community that organizes cycling camps around the world. The cherry and plum lemonade is dedicated to a camp in Karelia and features its landscapes.",
+    "images": [
+      {
+        "src": "media/custom-lemonade-1.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/custom-lemonade-2.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/custom-lemonade-3.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/custom-lemonade-4.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/custom-lemonade-5.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/custom-lemonade-6.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/custom-lemonade-7.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "video": "media/custom-lemonade-video8.mp4",
+        "poster": "media/custom-lemonade-video8.jpg",
+        "w": 1280,
+        "h": 702
+      }
+    ]
+  },
+  {
+    "title": "Hedonism Cycling",
+    "tag": "Social",
+    "meta": "Cycling camps",
+    "text": "Hedonism is a club that organizes modern road and gravel cycling camps around the world. These camps open up space to explore new landscapes",
+    "images": [
+      {
+        "src": "media/hedonism-cycling-1.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/hedonism-cycling-2.jpg",
+        "w": 1800,
+        "h": 889
+      },
+      {
+        "src": "media/hedonism-cycling-3.jpg",
+        "w": 1800,
+        "h": 889
+      },
+      {
+        "src": "media/hedonism-cycling-4.jpg",
+        "w": 1800,
+        "h": 1023
+      },
+      {
+        "video": "media/hedonism-cycling-video5.mp4",
+        "poster": "media/hedonism-cycling-video5.jpg",
+        "w": 1280,
+        "h": 854
+      }
+    ]
+  },
+  {
+    "title": "AUGUST",
+    "tag": "Branding",
+    "meta": "Sportswear",
+    "text": "August is a sportswear brand where the clothing works as a mediator between the body and the state: it sets the mood for activity",
+    "images": [
+      {
+        "src": "media/august-1.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/august-2.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/august-3.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/august-4.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/august-5.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/august-6.jpg",
+        "w": 1800,
+        "h": 1013
+      }
+    ]
+  },
+  {
+    "title": "Book about Cycling",
+    "tag": "Book",
+    "meta": "Editorial",
+    "text": "This book explores cycling not simply as a sport or a means of movement, but as a deeply emotional experience that shapes how people live, think, and connect to the world",
+    "images": [
+      {
+        "src": "media/book-about-cycling-1.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/book-about-cycling-2.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/book-about-cycling-3.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/book-about-cycling-4.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/book-about-cycling-5.jpg",
+        "w": 1800,
+        "h": 1013
+      }
+    ]
+  },
+  {
+    "title": "Book about videoart",
+    "tag": "Book",
+    "meta": "Editorial",
+    "text": "This book focuses on video art of the 20th and 21st centuries, exploring its key aesthetic strategies and technological shifts.",
+    "images": [
+      {
+        "src": "media/book-about-videoart-1.jpg",
+        "w": 1800,
+        "h": 1113
+      },
+      {
+        "src": "media/book-about-videoart-2.jpg",
+        "w": 1800,
+        "h": 1113
+      },
+      {
+        "src": "media/book-about-videoart-3.jpg",
+        "w": 1800,
+        "h": 1113
+      },
+      {
+        "src": "media/book-about-videoart-4.jpg",
+        "w": 1800,
+        "h": 1113
+      }
+    ]
+  },
+  {
+    "title": "A.sh",
+    "tag": "App",
+    "meta": "Architecture talk",
+    "text": "A.SH is an app for sharing thoughts and conversations about architecture. It lets users post images, notes, and reflections, creating a space where anyone interested in the built environment can exchange ideas.",
+    "images": [
+      {
+        "src": "images/a-sh-1.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "images/a-sh-2.jpg",
+        "w": 1800,
+        "h": 1138
+      },
+      {
+        "src": "images/a-sh-3.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "video": "media/a-sh-video1.mp4",
+        "poster": "media/a-sh-video1.jpg",
+        "w": 1280,
+        "h": 720
+      }
+    ]
+  },
+  {
+    "title": "Forced Fun Community",
+    "tag": "Branding",
+    "meta": "Accessories · Bad Hand font",
+    "text": "Bad Hand is an accidental font inspired by wrongness as a game. Forced Fun Community is a brand of colorful accessories",
+    "images": [
+      {
+        "src": "media/forced-fun-1.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/forced-fun-2.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/forced-fun-3.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/forced-fun-4.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/forced-fun-5.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "src": "media/forced-fun-6.jpg",
+        "w": 1800,
+        "h": 1013
+      },
       {
         "src": "images/bad-hand-font-1.jpg",
         "w": 1800,
@@ -96,30 +510,25 @@ window.PROJECTS = [
     ]
   },
   {
-    "title": "La Strada",
-    "tag": "Identity",
-    "meta": "Cycling festival",
-    "text": "La Strada is a festival dedicated to cycling culture and urban lifestyle. The event brings together cycling enthusiasts and professionals, offering a variety of event activities, from group rides and workshops to open lectures and exhibitions of innovative cycling technologies.\n\n2024",
+    "title": "Fjord Cloth",
+    "tag": "Branding",
+    "meta": "In process",
+    "text": "The project represents a selective second-hand and deadstock clothing concept built on careful curation rather than mass resale. The collection combines pre-owned garments with authentic European pieces",
     "images": [
       {
-        "src": "images/la-strada-1.jpg",
+        "src": "media/fjord-cloth-1.jpg",
         "w": 1800,
-        "h": 1138
+        "h": 1012
       },
       {
-        "src": "images/la-strada-2.jpg",
+        "src": "media/fjord-cloth-2.jpg",
         "w": 1800,
-        "h": 1138
+        "h": 1013
       },
       {
-        "src": "images/la-strada-3.jpg",
+        "src": "media/fjord-cloth-3.jpg",
         "w": 1800,
-        "h": 1138
-      },
-      {
-        "src": "images/la-strada-4.jpg",
-        "w": 1800,
-        "h": 1138
+        "h": 1013
       }
     ]
   },
@@ -130,24 +539,35 @@ window.PROJECTS = [
     "text": "Onuchi are contemporary footwear accessories designed to add texture to everyday shoes. Inspired by traditional wrapping techniques, they function\nas a flexible layer that can transform\nthe look of any pair.\n\n2025",
     "images": [
       {
-        "src": "images/onuchi-1.jpg",
+        "src": "media/onuchi-1.jpg",
         "w": 1800,
         "h": 1013
       },
       {
-        "src": "images/onuchi-2.jpg",
+        "src": "media/onuchi-2.jpg",
         "w": 1800,
         "h": 1013
       },
       {
-        "src": "images/onuchi-3.jpg",
+        "src": "media/onuchi-3.jpg",
         "w": 1800,
         "h": 1013
       },
       {
-        "src": "images/onuchi-4.jpg",
+        "src": "media/onuchi-4.jpg",
         "w": 1800,
         "h": 1013
+      },
+      {
+        "src": "media/onuchi-5.jpg",
+        "w": 1800,
+        "h": 1013
+      },
+      {
+        "video": "media/onuchi-video6.mp4",
+        "poster": "media/onuchi-video6.jpg",
+        "w": 1280,
+        "h": 720
       }
     ]
   },
@@ -173,134 +593,11 @@ window.PROJECTS = [
         "h": 1013
       }
     ]
-  },
-  {
-    "title": "Hedonism Cycling Club",
-    "tag": "Social",
-    "meta": "Cycling camps",
-    "text": "Hedonism is a club that organizes modern road and gravel cycling camps around the world. These camps open up space to explore new landscapes, push personal limits, and connect with those who see cycling as something far beyond a sport. 2025",
-    "images": [
-      {
-        "src": "images/hedonism-cycling-club-1.jpg",
-        "w": 1800,
-        "h": 1013
-      },
-      {
-        "src": "images/hedonism-cycling-club-2.jpg",
-        "w": 1800,
-        "h": 1013
-      },
-      {
-        "src": "images/hedonism-cycling-club-3.jpg",
-        "w": 1800,
-        "h": 1013
-      }
-    ]
-  },
-  {
-    "title": "A.sh",
-    "tag": "App",
-    "meta": "Architecture talk",
-    "text": "A.sh is an app for sharing thoughts and conversations about architecture. It lets users post images, notes, and reflections, creating a space where anyone interested in the built environment can exchange ideas. The platform focuses on open dialogue: you can discuss projects, respond to others, and explore how people experience spaces in different ways 2023",
-    "images": [
-      {
-        "src": "images/a-sh-1.jpg",
-        "w": 1800,
-        "h": 1013
-      },
-      {
-        "src": "images/a-sh-2.jpg",
-        "w": 1800,
-        "h": 1138
-      },
-      {
-        "src": "images/a-sh-3.jpg",
-        "w": 1800,
-        "h": 1013
-      }
-    ]
-  },
-  {
-    "title": "Book about Cycling",
-    "tag": "Book",
-    "meta": "Editorial",
-    "text": "This book explores cycling not simply as a sport or a means of movement, but as a deeply emotional experience that shapes how people live, think, and connect to the world. ‍ Through personal stories, reflections, and visual narratives, it traces how the rhythm of riding becomes part of someone’s landscape — a way to confront change, find clarity.\n\n2024",
-    "images": [
-      {
-        "src": "images/book-about-cycling-1.jpg",
-        "w": 1800,
-        "h": 1013
-      },
-      {
-        "src": "images/book-about-cycling-2.jpg",
-        "w": 1800,
-        "h": 1013
-      },
-      {
-        "src": "images/book-about-cycling-3.jpg",
-        "w": 1800,
-        "h": 1013
-      },
-      {
-        "src": "images/book-about-cycling-4.jpg",
-        "w": 1800,
-        "h": 1013
-      },
-      {
-        "src": "images/book-about-cycling-5.jpg",
-        "w": 1800,
-        "h": 1013
-      },
-      {
-        "src": "images/book-about-cycling-6.jpg",
-        "w": 1800,
-        "h": 1013
-      }
-    ]
-  },
-  {
-    "title": "Book about videoart",
-    "tag": "Book",
-    "meta": "Editorial",
-    "text": "This book focuses on video art of the 20th and 21st centuries, exploring its key aesthetic strategies and technological shifts. The core conceptual idea is to translate the logic of the moving text line—a running ticker — into the book’s layout.\n\n2024",
-    "images": [
-      {
-        "src": "images/book-about-videoart-1.jpg",
-        "w": 1800,
-        "h": 1113
-      },
-      {
-        "src": "images/book-about-videoart-2.jpg",
-        "w": 1800,
-        "h": 1235
-      },
-      {
-        "src": "images/book-about-videoart-3.jpg",
-        "w": 1800,
-        "h": 1113
-      },
-      {
-        "src": "images/book-about-videoart-4.jpg",
-        "w": 1800,
-        "h": 1113
-      },
-      {
-        "src": "images/book-about-videoart-5.jpg",
-        "w": 1800,
-        "h": 1113
-      },
-      {
-        "src": "images/book-about-videoart-6.jpg",
-        "w": 1800,
-        "h": 1113
-      }
-    ]
   }
 ];
 
 window.SITE = {
   name: "Masha Dym",
-  banner: "Open for new projects — let's work together",
   intro: "I'm a Saint Petersburg–based designer working with visual identities. Ex designer Paprika Magazine, Shuka Bureau, ONY, Embacy. Work with Forced Fun Community, Hedonism Cycling, Adept Works.",
   sections: [
     { label: "Design works", href: "#work" },
