@@ -598,12 +598,10 @@ window.PROJECTS = [
 
 window.SITE = {
   name: "Masha Dym",
-  intro: "I'm a Saint Petersburg–based designer working with visual identities. Ex designer Paprika Magazine, Shuka Bureau, ONY, Embacy. Work with Forced Fun Community, Hedonism Cycling, Adept Works.",
+  intro: "I'm a designer working with visual identities. Ex designer Paprika Magazine, Shuka Bureau, ONY, Embacy. Work with Forced Fun Community, Hedonism Cycling, Adept Works.",
   sections: [
     { label: "Design works", href: "#work" },
     { label: "Arts and Crafts", href: "https://mashadym.xyz/3/" },
-    { label: "AI works", href: "https://mashadym.xyz/4/" },
-    { label: "About me", href: "https://mashadym.xyz/cv/" },
   ],
   contact: "https://mashadym.xyz/contact/",
   updated: "Updated 18.12.2026",

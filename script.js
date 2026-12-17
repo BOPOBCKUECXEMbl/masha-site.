@@ -72,7 +72,7 @@
     const h = document.createElement("h3");
     h.textContent = (p.tag ? "[" + p.tag + "] " : "") + p.title;
     const m = document.createElement("p");
-    m.textContent = (p.meta || "") + (p.images.length > 1 ? " · " + p.images.length + " files" : "");
+    m.textContent = p.meta || "";
     cap.append(h, m);
     card.appendChild(cap);
     card.addEventListener("click", () => open(pi, 0));
@@ -80,17 +80,8 @@
     grid.appendChild(card);
   });
 
-  // Блок «More»: метки с количеством работ
-  const tags = {};
-  P.forEach((p) => p.tag && (tags[p.tag] = (tags[p.tag] || 0) + 1));
-  Object.entries(tags).slice(0, 6).forEach(([t, n]) => {
-    const li = document.createElement("li");
-    const c = document.createElement("span");
-    c.className = "count";
-    c.textContent = "[" + n + "]";
-    li.append(c, document.createTextNode(t));
-    $("featuredList").appendChild(li);
-  });
+  // Низ страницы: дата обновления и права
+  $("legal").textContent = "© " + new Date().getFullYear() + " " + (S.name || "") + ". All rights reserved." + (S.updated ? " · " + S.updated : "");
 
   // Окно проекта: все картинки + описание
   const viewer = $("viewer");
