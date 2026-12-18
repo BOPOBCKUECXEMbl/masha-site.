@@ -82,7 +82,7 @@ main, .foot { margin-right: var(--wordmark-w); }
 .hero::after {
   content: ""; position: absolute; inset: -50%; pointer-events: none;
   background: url("media/grain.png") repeat; background-size: 180px;
-  mix-blend-mode: overlay; opacity: 1;
+  mix-blend-mode: overlay; opacity: .45;
   animation: grain .5s steps(6) infinite;
 }
 @keyframes grain {
