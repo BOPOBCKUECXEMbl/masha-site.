@@ -75,6 +75,24 @@ main, .foot { margin-right: var(--wordmark-w); }
   letter-spacing: -.01em;
 }
 
+/* ---------- Видео на главной ---------- */
+.hero { position: relative; z-index: 6; margin-top: 48px; width: 100%; aspect-ratio: 1920 / 808; background: #d9d9d9; overflow: hidden; }
+.hero video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Зерно поверх видео (цвет видео не меняется). Сила — opacity */
+.hero::after {
+  content: ""; position: absolute; inset: -50%; pointer-events: none;
+  background: url("media/grain.png") repeat; background-size: 180px;
+  mix-blend-mode: overlay; opacity: 1;
+  animation: grain .5s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 17% { transform: translate(-7%, 4%); }
+  33% { transform: translate(5%, -6%); } 50% { transform: translate(-3%, 8%); }
+  67% { transform: translate(8%, 2%); } 83% { transform: translate(-6%, -4%); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .hero::after { animation: none; } }
+
 /* ---------- Ссылки-разделы ---------- */
 .sections {
   display: flex;
@@ -169,6 +187,7 @@ main, .foot { margin-right: var(--wordmark-w); }
 }
 
 @media (max-width: 760px) {
+  .hero { margin-top: 24px; aspect-ratio: 16 / 9; }
   :root { --wordmark-w: 0px; }
   .wordmark { position: static; width: 100%; height: auto; padding: 18px var(--pad) 0; justify-content: flex-start; }
   .wordmark span { writing-mode: horizontal-tb; transform: none; font-size: 15vw !important; }
