@@ -160,6 +160,12 @@ window.PROJECTS = [
     "text": "Engine11 is a display typeface inspired by bicycle parts. The letterforms feature distinctive bevels and angles reminiscent of metalworking",
     "images": [
       {
+        "video": "media/font-engine11-video4.mp4",
+        "poster": "media/font-engine11-video4.jpg",
+        "w": 1280,
+        "h": 720
+      },
+      {
         "src": "media/font-engine11-1.jpg",
         "w": 1800,
         "h": 1138
@@ -173,12 +179,6 @@ window.PROJECTS = [
         "src": "media/font-engine11-3.jpg",
         "w": 1800,
         "h": 1138
-      },
-      {
-        "video": "media/font-engine11-video4.mp4",
-        "poster": "media/font-engine11-video4.jpg",
-        "w": 1280,
-        "h": 720
       }
     ]
   },
