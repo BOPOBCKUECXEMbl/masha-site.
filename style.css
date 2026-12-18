@@ -119,7 +119,7 @@ main, .foot { margin-right: var(--wordmark-w); }
   position: relative;
 }
 .card .img img, .card .img video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, opacity .5s ease; opacity: 0; }
-.img.loaded img, .img.loaded video { opacity: 1; }
+.img.loaded img, .img.loaded video, .is-video video { opacity: 1; }
 .viewer-img video { display: block; width: 100%; height: auto; }
 .card:hover .img img, .card:hover .img video { transform: scale(1.03); }
 .card .cap { padding-top: 6px; font-size: 11px; }
@@ -269,3 +269,6 @@ body > main { flex: 1 0 auto; }
 body.menu-open { overflow: hidden; }
 @media (min-width: 761px) { .mobile-menu { display: none; } }
 
+
+/* Страница без вертикального имени (About) */
+.no-wordmark { --wordmark-w: 0px; }

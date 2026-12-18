@@ -5,6 +5,21 @@
   const $ = (id) => document.getElementById(id);
   const tints = ["#e9e4d8", "#dfe6e0", "#e6dde6", "#dde3ea", "#efe2d6", "#e3e3e3"];
 
+  // Видео играют сами, когда видны на экране
+  const vio = "IntersectionObserver" in window ? new IntersectionObserver((es) => {
+    es.forEach((e) => { const v = e.target; if (e.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); });
+  }, { threshold: 0.1 }) : null;
+  function autoplay(v) {
+    const go = () => { const p = v.play(); if (p) p.catch(() => {}); };
+    v.addEventListener("loadedmetadata", go, { once: true });
+    v.addEventListener("canplay", go, { once: true });
+    if (vio) vio.observe(v); else go();
+  }
+  // На случай, если браузер заблокировал автозапуск до первого касания
+  ["touchstart", "click", "scroll"].forEach((ev) => window.addEventListener(ev, () => {
+    document.querySelectorAll("video").forEach((v) => { if (v.paused && v.getBoundingClientRect().top < innerHeight) { const p = v.play(); if (p) p.catch(() => {}); } });
+  }, { passive: true }));
+
   // Картинка с заглушкой на время загрузки (и если файла нет)
   function picture(img, title, i, crop) {
     const box = document.createElement("div");
@@ -16,15 +31,17 @@
     ph.textContent = title;
     box.appendChild(ph);
     if (img && img.video) {
+      // Видео: без звука, по кругу, само запускается (так разрешают браузеры и iPhone)
       const v = document.createElement("video");
-      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
-      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
-      v.preload = "metadata";
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      ["muted", "autoplay", "loop", "playsinline", "webkit-playsinline"].forEach((a) => v.setAttribute(a, ""));
+      v.preload = "auto";
       if (img.poster) v.poster = img.poster;
-      v.addEventListener("loadeddata", () => { ph.remove(); box.classList.add("loaded"); });
       v.src = img.video;
+      ph.remove();
+      box.classList.add("loaded", "is-video");
       box.appendChild(v);
-      v.play && v.play().catch(() => {});
+      autoplay(v);
     } else if (img && img.src) {
       const el = new Image();
       el.alt = title;
@@ -38,6 +55,7 @@
     return box;
   }
 
+  document.querySelectorAll(".hero video").forEach(autoplay);
   const PAGE = document.body.dataset.page || "work";
   const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
 
@@ -108,8 +126,9 @@
     $("viewerMeta").textContent = [p.tag, p.meta].filter(Boolean).join(" · ");
     $("viewerText").textContent = p.text || "";
     if (viewer.showModal) viewer.showModal();
-    const target = holder.querySelector("#v" + k);
-    holder.scrollTop = target ? target.offsetTop : 0;
+    // открываем с самого начала, чтобы первая картинка была видна целиком
+    holder.scrollTop = 0;
+    if (k > 0) { const t = holder.querySelector("#v" + k); if (t) holder.scrollTop = t.offsetTop - holder.offsetTop; }
   }
   if (viewer) {
     $("closeViewer").addEventListener("click", () => viewer.close());
@@ -128,6 +147,7 @@
   // Подгоняем имя: на компьютере — по высоте окна (вертикально), на телефоне — во всю ширину
   function fitWordmark() {
     const el = $("wordmark");
+    if (!el) return;
     if (window.innerWidth <= 760) {
       el.style.fontSize = "100px";
       const w = el.parentElement.clientWidth - 2 * 14;
