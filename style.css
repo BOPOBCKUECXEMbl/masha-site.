@@ -205,6 +205,8 @@ main, .foot { margin-right: var(--wordmark-w); }
 .legal { margin-right: var(--wordmark-w); padding: 40px var(--pad) 30px; font-family: var(--sans); font-size: 11px; color: var(--muted); }
 
 /* ---------- About и Contact ---------- */
+.about-only { padding-top: 56px; }
+.about-only .about-grid { grid-template-columns: minmax(0, 1fr); }
 .util a.active { text-decoration: underline; text-underline-offset: 3px; }
 .page { margin-right: var(--wordmark-w); padding: 90px var(--pad) 80px; }
 .page-lead { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3.6vw, 56px); line-height: 1; letter-spacing: -0.01em; max-width: 16ch; margin: 0 0 56px; }
