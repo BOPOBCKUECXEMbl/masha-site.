@@ -35,6 +35,11 @@ window.PROJECTS = [
     "text": "SHU is a brand of concise functional clothing and household items. (social media posts and stories, gift card)",
     "images": [
       {
+        "src": "media/shu-4.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
         "src": "media/shu-1.jpg",
         "w": 1800,
         "h": 1135
@@ -50,11 +55,6 @@ window.PROJECTS = [
         "h": 1135
       },
       {
-        "src": "media/shu-4.jpg",
-        "w": 1800,
-        "h": 1012
-      },
-      {
         "src": "media/shu-5.jpg",
         "w": 1800,
         "h": 1135
@@ -67,6 +67,11 @@ window.PROJECTS = [
     "meta": "Calendar",
     "text": "VOL. is a brand that focuses on the authenticity and individuality of each object’s uniqueness, tactile experience.",
     "images": [
+      {
+        "src": "media/vol-calendar-8.jpg",
+        "w": 1800,
+        "h": 1195
+      },
       {
         "src": "media/vol-calendar-1.jpg",
         "w": 1800,
@@ -102,11 +107,6 @@ window.PROJECTS = [
         "src": "media/vol-calendar-7.jpg",
         "w": 1800,
         "h": 1005
-      },
-      {
-        "src": "media/vol-calendar-8.jpg",
-        "w": 1800,
-        "h": 1195
       }
     ]
   },
@@ -306,6 +306,12 @@ window.PROJECTS = [
     "text": "Hedonism is a club that organizes modern road and gravel cycling camps around the world. These camps open up space to explore new landscapes",
     "images": [
       {
+        "video": "media/hedonism-cycling-video5.mp4",
+        "poster": "media/hedonism-cycling-video5.jpg",
+        "w": 1280,
+        "h": 854
+      },
+      {
         "src": "media/hedonism-cycling-1.jpg",
         "w": 1800,
         "h": 1013
@@ -324,12 +330,6 @@ window.PROJECTS = [
         "src": "media/hedonism-cycling-4.jpg",
         "w": 1800,
         "h": 1023
-      },
-      {
-        "video": "media/hedonism-cycling-video5.mp4",
-        "poster": "media/hedonism-cycling-video5.jpg",
-        "w": 1280,
-        "h": 854
       }
     ]
   },
@@ -462,14 +462,3 @@ window.PROJECTS = [
     ]
   }
 ];
-
-window.SITE = {
-  name: "Masha Dym",
-  intro: "I'm a designer working with visual identities. Ex designer Paprika Magazine, Shuka Bureau, ONY, Embacy. Work with Forced Fun Community, Hedonism Cycling, Adept Works.",
-  sections: [
-    { label: "Design works", href: "#work" },
-    { label: "Arts and Crafts", href: "https://mashadym.xyz/3/" },
-  ],
-  contact: "https://mashadym.xyz/contact/",
-  updated: "Updated 18.12.2026",
-};

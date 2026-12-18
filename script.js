@@ -38,30 +38,40 @@
     return box;
   }
 
-  // Тексты
-  $("intro").textContent = S.intro || "";
-  $("wordmark").textContent = S.name || "";
-  $("statement").textContent = S.intro || "";
-  ["contactLink", "moreLink"].forEach((id) => $(id) && ($(id).href = S.contact || "#"));
+  const PAGE = document.body.dataset.page || "work";
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
 
-  // Разделы, у первого — число работ
-  (S.sections || []).forEach((s, i) => {
+  // Тексты
+  set("intro", S.intro || "");
+  set("wordmark", S.name || "");
+  set("statement", S.intro || "");
+
+  // Активный пункт в верхнем меню
+  document.querySelectorAll(".util a").forEach((a) => {
+    if (a.dataset.page === PAGE) a.classList.add("active");
+  });
+
+  // Разделы; у текущего — число работ
+  const sec = $("sections");
+  (S.sections || []).forEach((s) => {
+    if (!sec) return;
     const a = document.createElement("a");
     a.href = s.href;
-    if (i === 0) {
+    if (s.key === PAGE) {
+      a.classList.add("active");
       const c = document.createElement("span");
       c.className = "count";
       c.textContent = "[" + P.length + "]";
       a.appendChild(c);
     }
     a.appendChild(document.createTextNode(s.label));
-    $("sections").appendChild(a);
+    sec.appendChild(a);
   });
 
   // Сетка: одна карточка на проект (обложка = первая картинка).
   // Все карточки одной высоты, ширина зависит от пропорций картинки.
   const grid = $("work");
-  P.forEach((p, pi) => {
+  if (grid) P.forEach((p, pi) => {
     const cover = (p.images || [])[0];
     const card = document.createElement("article");
     card.className = "card";
@@ -81,7 +91,7 @@
   });
 
   // Низ страницы: дата обновления и права
-  $("legal").textContent = "© " + new Date().getFullYear() + " " + (S.name || "") + ". All rights reserved." + (S.updated ? " · " + S.updated : "");
+  if ($("legal")) $("legal").textContent = "© " + new Date().getFullYear() + " " + (S.name || "") + ". All rights reserved." + (S.updated ? " · " + S.updated : "");
 
   // Окно проекта: все картинки + описание
   const viewer = $("viewer");
@@ -101,8 +111,10 @@
     const target = holder.querySelector("#v" + k);
     holder.scrollTop = target ? target.offsetTop : 0;
   }
-  $("closeViewer").addEventListener("click", () => viewer.close());
-  viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+  if (viewer) {
+    $("closeViewer").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+  }
 
   // Подгоняем вертикальное имя под высоту окна
   function fitWordmark() {

@@ -203,3 +203,33 @@ main, .foot { margin-right: var(--wordmark-w); }
 
 /* Низ: дата обновления и права */
 .legal { margin-right: var(--wordmark-w); padding: 40px var(--pad) 30px; font-family: var(--sans); font-size: 11px; color: var(--muted); }
+
+/* ---------- About и Contact ---------- */
+.util a.active { text-decoration: underline; text-underline-offset: 3px; }
+.page { margin-right: var(--wordmark-w); padding: 90px var(--pad) 80px; }
+.page-lead { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 5.6vw, 92px); line-height: 1; letter-spacing: -0.01em; max-width: 14ch; margin: 0 0 80px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.about-intro { font-size: clamp(18px, 1.8vw, 24px); line-height: 1.25; max-width: 32ch; margin: 0 0 56px; }
+.block { border-top: 1px solid var(--ink); padding-top: 14px; margin-bottom: 48px; max-width: 620px; }
+.block h4 { font-family: var(--sans); font-weight: 400; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 18px; }
+.block p { font-size: 14px; line-height: 1.45; margin: 0; }
+.row { margin-bottom: 22px; }
+.row-title { font-size: 17px !important; margin-bottom: 4px !important; }
+.row-title a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.when { color: var(--muted); font-style: italic; font-size: 13px; margin-left: 6px; }
+.about-photo { margin: 0; position: sticky; top: 40px; }
+.about-photo img { width: 100%; height: auto; display: block; }
+.contact-list { list-style: none; padding: 0; margin: 0; max-width: 980px; }
+.contact-list li { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; border-top: 1px solid var(--ink); padding: 18px 0 22px; }
+.contact-list li:last-child { border-bottom: 1px solid var(--ink); }
+.contact-list .label { font-family: var(--sans); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.contact-list a { font-family: var(--display); font-size: clamp(26px, 3.6vw, 56px); line-height: 1.05; color: var(--ink); text-decoration: none; word-break: break-word; }
+.contact-list a:hover { font-style: italic; }
+.sections a.active { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .page { margin-right: 0; padding: 40px var(--pad) 60px; }
+  .page-lead { margin-bottom: 48px; }
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-photo { position: static; max-width: 360px; }
+  .contact-list li { grid-template-columns: 1fr; gap: 6px; }
+}
