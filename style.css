@@ -196,14 +196,12 @@ main, .foot { margin-right: var(--wordmark-w); }
   .legal { order: 5; }
 
   /* верхняя строка как у JW Anderson: бургер слева, ссылки справа */
-  .top { flex-direction: row; align-items: center; justify-content: space-between; padding: 14px var(--pad) 6px; gap: 0; }
-  .menu-btn { display: flex; }
+  .top { flex-direction: row; align-items: center; justify-content: flex-start; padding: 14px var(--pad) 6px; gap: 0; }
   .intro { display: none; }
   .util { gap: 16px; font-size: 11px; }
-  .util a[data-page="work"] { display: none; }
 
   /* имя — горизонтально во всю ширину */
-  .wordmark { position: static; width: 100%; height: auto; padding: 4px var(--pad) 0; justify-content: flex-start; overflow: hidden; }
+  .wordmark { display: none; }
   .wordmark span { writing-mode: horizontal-tb; transform: none; line-height: .9; white-space: nowrap; display: inline-block; }
 
   .hero { margin-top: 14px; aspect-ratio: 4 / 5; }
@@ -213,9 +211,9 @@ main, .foot { margin-right: var(--wordmark-w); }
   .sections::-webkit-scrollbar { display: none; }
 
   /* работы — по две в ряд, мелкие подписи */
-  .grid { gap: 26px 8px; padding: 0 var(--pad); }
-  .card { width: calc(50% - 4px); }
-  .card .cap h3, .card .cap p { font-size: 10px; }
+  .grid { gap: 32px 0; padding: 0 var(--pad); }
+  .card { width: 100%; }
+  .card .cap h3, .card .cap p { font-size: 12px; }
 
   /* окно проекта на весь экран */
   .viewer { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; }
@@ -271,4 +269,4 @@ body > main { flex: 1 0 auto; }
 .mobile-menu .close { top: 18px; left: var(--pad); right: auto; }
 body.menu-open { overflow: hidden; }
 @media (min-width: 761px) { .mobile-menu { display: none; } }
-@media (max-width: 760px) { .menu-btn { display: flex; } }
+
