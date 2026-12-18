@@ -38,16 +38,6 @@ window.PROJECTS = [
         "src": "arts/custom-tshirt-2.jpg",
         "w": 1425,
         "h": 1800
-      },
-      {
-        "src": "arts/custom-tshirt-3.jpg",
-        "w": 1280,
-        "h": 1280
-      },
-      {
-        "src": "arts/custom-tshirt-4.jpg",
-        "w": 590,
-        "h": 1280
       }
     ]
   },
