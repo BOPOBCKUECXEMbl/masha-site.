@@ -187,18 +187,42 @@ main, .foot { margin-right: var(--wordmark-w); }
 }
 
 @media (max-width: 760px) {
-  .hero { margin-top: 24px; aspect-ratio: 16 / 9; }
-  :root { --wordmark-w: 0px; }
-  .wordmark { position: static; width: 100%; height: auto; padding: 18px var(--pad) 0; justify-content: flex-start; }
-  .wordmark span { writing-mode: horizontal-tb; transform: none; font-size: 15vw !important; }
-  .top { flex-direction: column; gap: 10px; }
-  .sections { padding-top: 30px; }
-  .grid { gap: 28px 8px; }
-  .card { width: 100%; }
-  .foot { grid-template-columns: 1fr 1fr; }
-  .foot .wide { grid-column: 1 / -1; }
-  .viewer figure { grid-template-columns: 1fr; }
-  .viewer-img { height: 60vh; }
+  :root { --wordmark-w: 0px; --pad: 12px; }
+  /* порядок блоков: меню → большое имя → видео → работы → низ */
+  .top { order: 1; }
+  .wordmark { order: 2; }
+  .hero { order: 3; }
+  body > main { order: 4; }
+  .legal { order: 5; }
+
+  /* верхняя строка как у JW Anderson: бургер слева, ссылки справа */
+  .top { flex-direction: row; align-items: center; justify-content: space-between; padding: 14px var(--pad) 6px; gap: 0; }
+  .menu-btn { display: flex; }
+  .intro { display: none; }
+  .util { gap: 16px; font-size: 11px; }
+  .util a[data-page="work"] { display: none; }
+
+  /* имя — горизонтально во всю ширину */
+  .wordmark { position: static; width: 100%; height: auto; padding: 4px var(--pad) 0; justify-content: flex-start; overflow: hidden; }
+  .wordmark span { writing-mode: horizontal-tb; transform: none; line-height: .9; white-space: nowrap; display: inline-block; }
+
+  .hero { margin-top: 14px; aspect-ratio: 4 / 5; }
+
+  /* разделы — строкой с прокруткой */
+  .sections { padding: 22px var(--pad) 12px; overflow-x: auto; white-space: nowrap; gap: 22px; scrollbar-width: none; }
+  .sections::-webkit-scrollbar { display: none; }
+
+  /* работы — по две в ряд, мелкие подписи */
+  .grid { gap: 26px 8px; padding: 0 var(--pad); }
+  .card { width: calc(50% - 4px); }
+  .card .cap h3, .card .cap p { font-size: 10px; }
+
+  /* окно проекта на весь экран */
+  .viewer { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; }
+  .viewer figure { display: flex; flex-direction: column; height: 100%; }
+  .viewer-img { order: 2; height: auto; flex: 1; }
+  .viewer figcaption { order: 1; padding: 46px 14px 16px; }
+  .viewer h3 { font-size: 20px; }
 }
 
 /* Низ: дата обновления и права */
@@ -237,3 +261,14 @@ body > main { flex: 1 0 auto; }
   .about-photo { position: static; max-width: 360px; }
   .contact-list li { grid-template-columns: 1fr; gap: 6px; }
 }
+
+/* Бургер и меню на телефоне (на компьютере скрыты) */
+.menu-btn { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 26px; height: 22px; background: none; border: 0; padding: 0; cursor: pointer; }
+.menu-btn span { display: block; height: 1px; background: var(--ink); }
+.mobile-menu { position: fixed; inset: 0; z-index: 50; background: var(--accent); padding: 70px var(--pad) 30px; display: flex; flex-direction: column; gap: 6px; transform: translateY(-100%); transition: transform .35s ease; }
+.mobile-menu.open { transform: none; }
+.mobile-menu a { font-family: var(--display); font-size: 40px; line-height: 1.1; color: var(--ink); text-decoration: none; }
+.mobile-menu .close { top: 18px; left: var(--pad); right: auto; }
+body.menu-open { overflow: hidden; }
+@media (min-width: 761px) { .mobile-menu { display: none; } }
+@media (max-width: 760px) { .menu-btn { display: flex; } }

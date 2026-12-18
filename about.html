@@ -9,10 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Caslon+Text:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body data-page="about">
   <header class="top">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     <nav class="util">
       <a data-page="work" href="index.html">Work</a>
       <a data-page="about" href="about.html">About</a>
@@ -20,6 +21,15 @@
     </nav>
     <p class="intro" id="intro"></p>
   </header>
+
+  <!-- Меню на телефоне -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+    <button class="close" id="menuClose">Close</button>
+    <a href="index.html#work">Design works</a>
+    <a href="arts.html#work">Arts and Crafts</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 
 
   <!-- Огромное вертикальное имя справа -->
@@ -71,7 +81,7 @@
 
   <footer class="legal"><p id="legal"></p></footer>
 
-  <script src="site.js?v=14"></script>
-  <script src="script.js?v=14"></script>
+  <script src="site.js?v=15"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>

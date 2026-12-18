@@ -116,10 +116,24 @@
     viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
   }
 
-  // Подгоняем вертикальное имя под высоту окна
+  // Меню на телефоне
+  const mm = $("mobileMenu"), mb = $("menuBtn");
+  if (mm && mb) {
+    const toggle = (open) => { mm.classList.toggle("open", open); mb.setAttribute("aria-expanded", open); document.body.classList.toggle("menu-open", open); };
+    mb.addEventListener("click", () => toggle(true));
+    $("menuClose").addEventListener("click", () => toggle(false));
+    mm.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle(false)));
+  }
+
+  // Подгоняем имя: на компьютере — по высоте окна (вертикально), на телефоне — во всю ширину
   function fitWordmark() {
     const el = $("wordmark");
-    if (window.innerWidth <= 760) { el.style.fontSize = ""; return; }
+    if (window.innerWidth <= 760) {
+      el.style.fontSize = "100px";
+      const w = el.parentElement.clientWidth - 2 * 14;
+      el.style.fontSize = (100 * w / el.getBoundingClientRect().width) + "px";
+      return;
+    }
     const box = el.parentElement;
     el.style.fontSize = "200px";
     const ratio = (box.clientHeight - 20) / el.getBoundingClientRect().height;
