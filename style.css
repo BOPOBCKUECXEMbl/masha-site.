@@ -7,16 +7,15 @@
   --accent: #d9bfe0;            /* цвет окна просмотра и плашек */
   /* Test Journal: если шрифт установлен на компьютере или лежит в fonts/, он подхватится сам.
      Иначе — запасные Instrument Serif и Libre Caslon. */
-  --serif: "Test Journal", "Journal", "Libre Caslon Text", Georgia, serif;
-  --display: "Test Journal", "Journal", "Instrument Serif", "Didot", serif;
+  --serif: "Journal Site", "Libre Caslon Text", Georgia, serif;
+  --display: "Journal Site", "Libre Caslon Text", Georgia, serif;
   --sans: "Inter", Helvetica, Arial, sans-serif;
   --wordmark-w: 150px;          /* ширина колонки с вертикальным именем */
   --pad: 14px;
 }
 
-/* Свои файлы шрифта: положите их в fonts/ под такими именами */
-@font-face { font-family: "Test Journal"; src: local("Test Journal"), local("TestJournal-Regular"), url("fonts/TestJournal-Regular.woff2") format("woff2"), url("fonts/TestJournal-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Test Journal"; font-style: italic; src: local("Test Journal Italic"), local("TestJournal-Italic"), url("fonts/TestJournal-Italic.woff2") format("woff2"), url("fonts/TestJournal-Italic.otf") format("opentype"); font-weight: 400; font-display: swap; }
+/* Шрифт Journal (файл в fonts/) */
+@font-face { font-family: "Journal Site"; src: url("fonts/Journal-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
